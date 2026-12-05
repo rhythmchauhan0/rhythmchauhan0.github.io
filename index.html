@@ -1490,6 +1490,31 @@ body.dark-mode .vivacity-metrics > div { background:rgba(255,255,255,.035); }
   .other-roles-grid { grid-template-columns:1fr; }
 }
 
+
+/* Compact, accessible mobile navigation menu. */
+.nav-links { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:5px; }
+.nav-menu-toggle { display:none; }
+@media (max-width:800px) {
+  #mainNav.nav-fixed { z-index:1900; top:max(12px,env(safe-area-inset-top)); left:12px; right:12px; width:auto; max-width:none; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0; padding:7px; margin:0; overflow:visible; transform:none; border-radius:18px; }
+  #mainNav .nav-menu-toggle { display:inline-flex; min-height:42px; align-items:center; gap:10px; padding:0 12px; border:0; border-radius:13px; color:var(--ink); background:transparent; font:inherit; font-size:.85rem; font-weight:700; cursor:pointer; }
+  #mainNav .nav-menu-toggle:hover, #mainNav .nav-menu-toggle:focus-visible { background:rgba(91,92,226,.09); outline:none; }
+  .nav-menu-icon { display:grid; width:18px; height:14px; align-content:space-between; }
+  .nav-menu-icon i { display:block; width:18px; height:1.7px; border-radius:2px; background:currentColor; transition:transform .18s ease,opacity .18s ease; }
+  #mainNav.is-open .nav-menu-icon i:first-child { transform:translateY(6px) rotate(45deg); }
+  #mainNav.is-open .nav-menu-icon i:nth-child(2) { opacity:0; }
+  #mainNav.is-open .nav-menu-icon i:last-child { transform:translateY(-6px) rotate(-45deg); }
+  #mainNav .nav-links { display:none; flex:1 0 100%; flex-direction:column; align-items:stretch; gap:2px; padding:6px 2px 2px; }
+  #mainNav.is-open .nav-links { display:flex; animation:mobile-nav-in .18s ease-out both; }
+  #mainNav .nav-links a { display:flex; width:100%; min-height:42px; align-items:center; padding:10px 13px; border-radius:12px; color:var(--muted); background:transparent; font-size:.86rem; }
+  #mainNav .nav-links a:hover, #mainNav .nav-links a.is-active { color:var(--ink); background:rgba(91,92,226,.09); }
+  #mainNav .nav-links a:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+  body.dark-mode #mainNav .nav-menu-toggle { color:var(--ink); }
+  body.dark-mode #mainNav .nav-menu-toggle:hover, body.dark-mode #mainNav .nav-menu-toggle:focus-visible,
+  body.dark-mode #mainNav .nav-links a:hover, body.dark-mode #mainNav .nav-links a.is-active { color:var(--ink); background:rgba(163,161,255,.14); }
+}
+@keyframes mobile-nav-in { from { opacity:0; transform:translateY(-5px); } to { opacity:1; transform:translateY(0); } }
+@media (prefers-reduced-motion:reduce) { #mainNav .nav-menu-icon i { transition:none; } #mainNav.is-open .nav-links { animation:none; } }
+
   </style>
 </head>
 <body>
@@ -1511,6 +1536,22 @@ body.dark-mode .vivacity-metrics > div { background:rgba(255,255,255,.035); }
     const scrollProgressBar = document.getElementById('scrollProgressBar');
     const mainNav = document.getElementById('mainNav');
     const navLinks = Array.from(document.querySelectorAll('#mainNav a[href^="#"]'));
+    const navMenuToggle = document.getElementById('navMenuToggle');
+    const closeMobileNav = () => {
+      mainNav.classList.remove('is-open');
+      navMenuToggle?.setAttribute('aria-expanded', 'false');
+    };
+    navMenuToggle?.addEventListener('click', () => {
+      const open = mainNav.classList.toggle('is-open');
+      navMenuToggle.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.forEach((link) => link.addEventListener('click', closeMobileNav));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMobileNav();
+    });
+    document.addEventListener('click', (event) => {
+      if (mainNav && !mainNav.contains(event.target)) closeMobileNav();
+    });
     const trackedSections = Array.from(document.querySelectorAll('section[id]'));
     const copyEmailBtn = document.getElementById('copyEmailBtn');
     const copyToast = document.getElementById('copyToast');
@@ -1624,15 +1665,21 @@ body.dark-mode .vivacity-metrics > div { background:rgba(255,255,255,.035); }
       <a href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
       <a class="secondary" href="#contact">Let’s connect</a>
     </div>
-    <nav id="mainNav">
-      <a href="#about">About</a>
-      <a href="#work">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#education">Education</a>
-      <a href="#volunteer">Community</a>
-      <a href="#honors">Awards</a>
-      <a href="#creative">Creative</a>
-      <a href="#contact">Contact</a>
+    <nav id="mainNav" aria-label="Main navigation">
+      <button class="nav-menu-toggle" id="navMenuToggle" type="button" aria-expanded="false" aria-controls="navLinks">
+        <span class="nav-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Menu</span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#work">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#volunteer">Community</a>
+        <a href="#honors">Awards</a>
+        <a href="#creative">Creative</a>
+        <a href="#contact">Contact</a>
+      </div>
     </nav>
   </header>
 
