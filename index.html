@@ -1180,9 +1180,10 @@ body.dark-mode .work-details { border-color:var(--line); }
 .project-track::-webkit-scrollbar { display:none; }
 #projects .project-row { flex:0 0 100%; width:100%; max-width:none; min-height:0; overflow-y:auto; margin:0; grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr); scroll-snap-align:start; scroll-snap-stop:always; }
 #projects .project-track.measuring .project-details[open] > :not(summary) { display:none; }
-#projects .project-row img { height:230px; max-height:none; }
+#projects { --project-image-height:230px; }
+#projects .project-row img { height:var(--project-image-height); max-height:none; margin:0 auto; }
 #projects .project-row img.zengrove-logo { object-fit:contain; padding:18px; background:#eef3e9; }
-#projects .papertrail-art { height:230px; border-radius:18px; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#efe4d6,#d8c2b1); color:#4b3830; font-family:Georgia,serif; font-size:clamp(2rem,5vw,3.5rem); letter-spacing:-.04em; gap:16px; }
+#projects .papertrail-art { height:var(--project-image-height); border-radius:18px; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#efe4d6,#d8c2b1); color:#4b3830; font-family:Georgia,serif; font-size:clamp(2rem,5vw,3.5rem); letter-spacing:-.04em; gap:16px; }
 #projects .project-row .papertrail-art img { flex:0 0 auto; width:clamp(48px, 7vw, 90px); height:auto; margin:0; border-radius:20%; object-fit:contain; }
 #projects .papertrail-art span { min-width:0; font-size:clamp(1.8rem, 6vw, 3.5rem); }
 #projects .project-row > div:first-child br { display:none; }
@@ -1203,15 +1204,12 @@ body.dark-mode .project-controls button { border-color:var(--line); color:var(--
 body.dark-mode .project-controls button:hover { color:#171821; background:#e7e6ff; }
 body.dark-mode .project-details { border-color:var(--line); }
 @media (max-width:800px) {
+  #projects { --project-image-height:clamp(140px,38vw,160px); }
   #projects .project-row { grid-template-columns:1fr; align-content:start; gap:14px; padding:20px!important; }
-  #projects .project-row img { height:150px; }
-  #projects .papertrail-art { height:150px; }
   .project-carousel-head { margin-bottom:14px; }
 }
 @media (max-width:520px) {
   #projects .project-row { padding:16px!important; }
-  #projects .project-row img { height:140px; }
-  #projects .papertrail-art { height:140px; }
   .project-carousel-head p { font-size:.8rem; }
   .project-controls button { width:40px; height:40px; }
 }
@@ -1381,7 +1379,7 @@ body.dark-mode #backToTop:hover, body.dark-mode #themeToggle:hover { color:#1718
 
   #projects .project-carousel-head { align-items:center; }
   #projects .project-row { gap:16px; padding:18px!important; border-radius:21px!important; }
-  #projects .project-row img { height:clamp(140px,38vw,160px); border-radius:16px; }
+  #projects .project-row img { border-radius:16px; }
   #projects .project-info h4 { font-size:1.55rem; }
   #projects .project-info > p { font-size:.9rem; }
   .project-details summary { min-height:38px; display:flex; align-items:center; }
@@ -1841,9 +1839,9 @@ body.dark-mode .vivacity-metrics > div { background:rgba(255,255,255,.035); }
     </div>
     <div class="project-info">
       <h4>RENAISSANCE AI GENERATOR</h4>
-      <p><strong>Generative Adversarial Network (Tensorflow, Artificial Intelligence, Python)</strong></p>
+      <p><strong>Artificial Intelligence (Tensorflow, GAN, Python)</strong></p>
       <p><em>January 2022 - April 2022</em></p>
-      <p>Turning photographs into Renaissance-inspired paintings with AI.</p>
+      <p>Turning photos into Renaissance inspired paintings</p>
       <details class="project-details"><summary>See project details</summary><ul>
         <li>Built a 2-part Generative Adversarial Network with a Generator and a Discriminator to convert normal photos into Renaissance Paintings.</li>
         <li>Made use of existing Renaissance photo packages to train the AI network.</li>
@@ -1897,7 +1895,7 @@ body.dark-mode .vivacity-metrics > div { background:rgba(255,255,255,.035); }
       <h4>GROUP THERAPY APPLICATION</h4>
       <p><strong>SHRINKMe (Android Studio - Java, XML)</strong></p>
       <p><em>January 2022 - April 2022</em></p>
-      <p>An Android app connecting people through virtual group therapy.</p>
+      <p>Mobile app connecting people for group therapy</p>
       <details class="project-details"><summary>See project details</summary><ul>
         <li>Focused on providing a virtual platform for group therapy with Therapy Rooms and an articles section.</li>
         <li>Firebase Authentication and Firebase Realtime Database.</li>
