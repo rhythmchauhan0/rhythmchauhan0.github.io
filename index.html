@@ -244,8 +244,7 @@ body.dark-mode .work-card {
 }
 
 @media (hover: hover) {
-  body.dark-mode .work-card:hover,
-  body.dark-mode .project-row:hover {
+  body.dark-mode .work-card:hover {
     box-shadow: 0 16px 34px rgba(2, 6, 23, 0.55);
     border-color: rgba(34, 211, 238, 0.48);
   }
@@ -431,8 +430,7 @@ section:nth-of-type(odd) {
 }
 
 @media (hover: hover) {
-  .work-card:hover,
-  .project-row:hover {
+  .work-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 14px 28px rgba(0, 0, 0, 0.13);
     border-color: #a7c4df;
@@ -982,7 +980,7 @@ body.dark-mode .project-row .github-link { color:#171821; background:#e7e6ff; }
 body.dark-mode .project-info a.github-link { color:#171821; background:#e7e6ff; }
 body.dark-mode #backToTop, body.dark-mode #themeToggle { color:#f4f4fa; border-color:rgba(255,255,255,.14); background:rgba(32,33,44,.85); }
 body.dark-mode footer { background:#0c0d12; }
-@media (hover:hover) { .work-card:hover, .project-row:hover { transform:translateY(-4px); box-shadow:var(--shadow); } }
+@media (hover:hover) { .work-card:hover { transform:translateY(-4px); box-shadow:var(--shadow); } }
 @media (max-width:800px) {
   header { min-height:auto; padding:100px 24px 28px; grid-template-columns:1fr; grid-template-rows:auto auto auto auto auto auto; gap:0; }
   header::before { width:86vw; top:10%; right:-28vw; }
@@ -1178,10 +1176,15 @@ body.dark-mode .work-details { border-color:var(--line); }
 .project-controls button { display:grid; place-items:center; width:44px; height:44px; border:1px solid var(--line); border-radius:50%; color:var(--ink); background:var(--surface); font-size:1.2rem; cursor:pointer; transition:transform .2s,background .2s,color .2s; }
 .project-controls button:hover { transform:translateY(-2px); color:white; background:var(--ink); }
 .project-controls button:focus-visible, .project-dots button:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
-.project-track { display:flex; align-items:stretch; gap:16px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none; }
+.project-track { display:flex; align-items:flex-start; gap:16px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none; }
 .project-track::-webkit-scrollbar { display:none; }
-#projects .project-row { flex:0 0 100%; width:100%; max-width:none; min-height:340px; margin:0; grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr); scroll-snap-align:start; scroll-snap-stop:always; }
-#projects .project-row img { height:270px; max-height:none; }
+#projects .project-row { flex:0 0 100%; width:100%; max-width:none; min-height:0; overflow-y:auto; margin:0; grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr); scroll-snap-align:start; scroll-snap-stop:always; }
+#projects .project-track.measuring .project-details[open] > :not(summary) { display:none; }
+#projects .project-row img { height:230px; max-height:none; }
+#projects .project-row img.zengrove-logo { object-fit:contain; padding:18px; background:#eef3e9; }
+#projects .papertrail-art { height:230px; border-radius:18px; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#efe4d6,#d8c2b1); color:#4b3830; font-family:Georgia,serif; font-size:clamp(2rem,5vw,3.5rem); letter-spacing:-.04em; gap:16px; }
+#projects .project-row .papertrail-art img { flex:0 0 auto; width:clamp(48px, 7vw, 90px); height:auto; margin:0; border-radius:20%; object-fit:contain; }
+#projects .papertrail-art span { min-width:0; font-size:clamp(1.8rem, 6vw, 3.5rem); }
 #projects .project-row > div:first-child br { display:none; }
 #projects .project-info h4 { margin-bottom:12px; }
 #projects .project-info > p { margin-bottom:8px; }
@@ -1200,13 +1203,15 @@ body.dark-mode .project-controls button { border-color:var(--line); color:var(--
 body.dark-mode .project-controls button:hover { color:#171821; background:#e7e6ff; }
 body.dark-mode .project-details { border-color:var(--line); }
 @media (max-width:800px) {
-  #projects .project-row { grid-template-columns:1fr; gap:20px; padding:20px!important; }
-  #projects .project-row img { height:190px; }
+  #projects .project-row { grid-template-columns:1fr; align-content:start; gap:14px; padding:20px!important; }
+  #projects .project-row img { height:150px; }
+  #projects .papertrail-art { height:150px; }
   .project-carousel-head { margin-bottom:14px; }
 }
 @media (max-width:520px) {
   #projects .project-row { padding:16px!important; }
-  #projects .project-row img { height:170px; }
+  #projects .project-row img { height:140px; }
+  #projects .papertrail-art { height:140px; }
   .project-carousel-head p { font-size:.8rem; }
   .project-controls button { width:40px; height:40px; }
 }
@@ -1376,7 +1381,7 @@ body.dark-mode #backToTop:hover, body.dark-mode #themeToggle:hover { color:#1718
 
   #projects .project-carousel-head { align-items:center; }
   #projects .project-row { gap:16px; padding:18px!important; border-radius:21px!important; }
-  #projects .project-row img { height:clamp(155px,46vw,205px); border-radius:16px; }
+  #projects .project-row img { height:clamp(140px,38vw,160px); border-radius:16px; }
   #projects .project-info h4 { font-size:1.55rem; }
   #projects .project-info > p { font-size:.9rem; }
   .project-details summary { min-height:38px; display:flex; align-items:center; }
@@ -1565,7 +1570,7 @@ body.dark-mode .vivacity-metrics > div { background:rgba(255,255,255,.035); }
     const trackedSections = Array.from(document.querySelectorAll('section[id]'));
     const copyEmailBtn = document.getElementById('copyEmailBtn');
     const copyToast = document.getElementById('copyToast');
-    const interactiveCards = Array.from(document.querySelectorAll('.work-card, .project-row'));
+    const interactiveCards = Array.from(document.querySelectorAll('.work-card'));
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme === 'dark') {
       document.body.classList.add('dark-mode');
@@ -1799,6 +1804,7 @@ body.dark-mode .vivacity-metrics > div { background:rgba(255,255,255,.035); }
       <h4>SOIL ROCK PREDICTION MODEL</h4>
       <p><strong>Machine Learning (Python, Rasters, QGIS)</strong></p>
       <p><em>January 2024 - April 2024</em></p>
+      <p>Predicting soil and rock conditions from geospatial data.</p>
       <details class="project-details"><summary>See project details</summary><ul>
         <li>Developed a prediction model for 1600 hectares of land for Aurora UAV Services.</li>
         <li>Utilized unsupervised machine learning algorithm Random Forest, spatial cross-validation, and recursive feature elimination to build the model.</li>
@@ -1808,21 +1814,22 @@ body.dark-mode .vivacity-metrics > div { background:rgba(255,255,255,.035); }
     </div>
   </div>
 
-  <div class="project-row" style="background-color: #ffffff; padding: 20px; border-radius: 10px;">
+  <div class="project-row" style="background-color: #f7fbff; padding: 20px; border-radius: 10px;">
     <div style="text-align: center;">
-      <img src="zengrove.avif" alt="ZenGrove"><br><br>
-      <a href="https://github.com/FierceWeirdo/ZenGrove" class="github-link">GitHub | ZenGrove</a>
+      <img class="zengrove-logo" src="zengrove-logo.png" alt="ZenGrove — Your Quiet Corner logo"><br><br>
+      <a href="https://zengrove-meditation.vercel.app/" class="github-link">Visit ZenGrove ↗</a>
     </div>
     <div class="project-info">
-      <h4>ZENGROVE - YOUR MEDITATION ZONE</h4>
-      <p><strong>Website (MVC, Bootstrap, JavaScript, PHP, MySQL, HTML, CSS, JQuery)</strong></p>
-      <p><em>January 2024 - April 2024</em></p>
+      <h4>ZENGROVE</h4>
+      <p><strong>Meditation and mindfulness app (React, Vite)</strong></p>
+      <p><em>November 2026 - Present</em></p>
+      <p>Meditate, journal, and connect with a mindful community.</p>
       <details class="project-details"><summary>See project details</summary><ul>
-        <li>Developed ZenGrove: an online platform for meditation and community support.</li>
-        <li>Key Features: Simple goal setting, progress tracking, and meditation timers.</li>
-        <li>Community Engagement: Facilitated user connections, discussions, and messaging.</li>
-        <li>Recognition System: Implemented a medal system for celebrating user achievements.</li>
-        <li>Technical Architecture: Built on MVC with MySQL, jQuery, and Bootstrap for optimal performance.</li>
+        <li>Practice with a meditation timer, ambient sounds, and a searchable meditation library.</li>
+        <li>Track goals, activity, streaks, and practice milestones.</li>
+        <li>Connect with ZenMates and keep a personal journal.</li>
+        <li>Built using vibe coding, with AI-assisted iteration across design and development.</li>
+        <li>Uses a serverless architecture with a cloud database for account and application data.</li>
       </ul></details>
     </div>
   </div>
@@ -1836,10 +1843,29 @@ body.dark-mode .vivacity-metrics > div { background:rgba(255,255,255,.035); }
       <h4>RENAISSANCE AI GENERATOR</h4>
       <p><strong>Generative Adversarial Network (Tensorflow, Artificial Intelligence, Python)</strong></p>
       <p><em>January 2022 - April 2022</em></p>
+      <p>Turning photographs into Renaissance-inspired paintings with AI.</p>
       <details class="project-details"><summary>See project details</summary><ul>
         <li>Built a 2-part Generative Adversarial Network with a Generator and a Discriminator to convert normal photos into Renaissance Paintings.</li>
         <li>Made use of existing Renaissance photo packages to train the AI network.</li>
         <li>Performed surveys to understand human response to AI generated images.</li>
+      </ul></details>
+    </div>
+  </div>
+
+  <div class="project-row" style="background-color: #ffffff; padding: 20px; border-radius: 10px;">
+    <div style="text-align: center;">
+      <div class="papertrail-art"><img src="papertrail-logo.png" alt=""><span>Papertrail</span></div>
+      <a href="https://papertrail-photo.vercel.app/" class="github-link">Visit Papertrail ↗</a>
+    </div>
+    <div class="project-info">
+      <h4>PAPERTRAIL</h4>
+      <p><strong>Local-first carousel creation studio</strong></p>
+      <p><em>November 2026 - December 2026</em></p>
+      <p>Create seamless photo carousels, right in your browser.</p>
+      <details class="project-details"><summary>See project details</summary><ul>
+        <li>Create photo carousels on a continuous canvas and export individual slides.</li>
+        <li>Explore layouts, customize photos and text, and add decorative elements.</li>
+        <li>Keep projects and photos in the browser on your device.</li>
       </ul></details>
     </div>
   </div>
@@ -1853,6 +1879,7 @@ body.dark-mode .vivacity-metrics > div { background:rgba(255,255,255,.035); }
       <h4>C-CLUEDO</h4>
       <p><strong>C based game (C Language)</strong></p>
       <p><em>January 2022 - April 2022</em></p>
+      <p>A text-based detective game inspired by Cluedo.</p>
       <details class="project-details"><summary>See project details</summary><ul>
         <li>Text-based implementation of the board game Cluedo.</li>
         <li>Random selection of the case file (murderer, weapon, and crime scene).</li>
@@ -1870,6 +1897,7 @@ body.dark-mode .vivacity-metrics > div { background:rgba(255,255,255,.035); }
       <h4>GROUP THERAPY APPLICATION</h4>
       <p><strong>SHRINKMe (Android Studio - Java, XML)</strong></p>
       <p><em>January 2022 - April 2022</em></p>
+      <p>An Android app connecting people through virtual group therapy.</p>
       <details class="project-details"><summary>See project details</summary><ul>
         <li>Focused on providing a virtual platform for group therapy with Therapy Rooms and an articles section.</li>
         <li>Firebase Authentication and Firebase Realtime Database.</li>
@@ -2031,6 +2059,24 @@ body.dark-mode .vivacity-metrics > div { background:rgba(255,255,255,.035); }
       if (!track || !carousel || !dotsRoot || !counter) return;
 
       const slides = Array.from(track.querySelectorAll('.project-row'));
+      let resizeFrame;
+      const sizeSlides = () => {
+        track.classList.add('measuring');
+        slides.forEach((slide) => { slide.style.height = 'auto'; });
+        const height = Math.max(...slides.map((slide) => slide.offsetHeight));
+        slides.forEach((slide) => { slide.style.height = `${height}px`; });
+        track.classList.remove('measuring');
+      };
+      const scheduleSlideSizing = () => {
+        window.cancelAnimationFrame(resizeFrame);
+        resizeFrame = window.requestAnimationFrame(sizeSlides);
+      };
+      window.addEventListener('resize', scheduleSlideSizing);
+      track.querySelectorAll('img').forEach((img) => {
+        if (!img.complete) img.addEventListener('load', scheduleSlideSizing, { once: true });
+      });
+      document.fonts?.ready.then(scheduleSlideSizing);
+      sizeSlides();
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let activeIndex = 0;
       let autoplayTimer;
@@ -2053,8 +2099,15 @@ body.dark-mode .vivacity-metrics > div { background:rgba(255,255,255,.035); }
         dots.forEach((dot, index) => dot.setAttribute('aria-pressed', String(index === activeIndex)));
       };
 
+      const closeOtherDetails = (index) => {
+        slides.forEach((slide, slideIndex) => {
+          if (slideIndex !== index) slide.querySelectorAll('details[open]').forEach((details) => { details.open = false; });
+        });
+      };
+
       const goTo = (index) => {
         activeIndex = (index + slides.length) % slides.length;
+        closeOtherDetails(activeIndex);
         const trackBox = track.getBoundingClientRect();
         const slideBox = slides[activeIndex].getBoundingClientRect();
         track.scrollTo({
@@ -2072,7 +2125,7 @@ body.dark-mode .vivacity-metrics > div { background:rgba(255,255,255,.035); }
 
       function startAutoplay() {
         pauseAutoplay();
-        if (reduceMotion || document.hidden || carousel.matches(':hover') || carousel.contains(document.activeElement)) return;
+        if (reduceMotion || document.hidden || carousel.matches(':hover') || carousel.contains(document.activeElement) || track.querySelector('details[open]')) return;
         autoplayTimer = window.setInterval(() => goTo(activeIndex + 1), 6500);
       }
 
@@ -2082,6 +2135,9 @@ body.dark-mode .vivacity-metrics > div { background:rgba(255,255,255,.035); }
       carousel.addEventListener('mouseleave', startAutoplay);
       carousel.addEventListener('focusin', pauseAutoplay);
       carousel.addEventListener('focusout', () => window.setTimeout(startAutoplay, 0));
+      track.querySelectorAll('.project-details').forEach((details) => {
+        details.addEventListener('toggle', () => details.open ? pauseAutoplay() : startAutoplay());
+      });
       track.addEventListener('keydown', (event) => {
         if (event.key === 'ArrowLeft') { event.preventDefault(); goTo(activeIndex - 1); }
         if (event.key === 'ArrowRight') { event.preventDefault(); goTo(activeIndex + 1); }
@@ -2095,6 +2151,7 @@ body.dark-mode .vivacity-metrics > div { background:rgba(255,255,255,.035); }
             return distance < best.distance ? { index, distance } : best;
           }, { index: 0, distance: Infinity });
           activeIndex = nearest.index;
+          closeOtherDetails(activeIndex);
           updateControls();
           startAutoplay();
         }, 120);
